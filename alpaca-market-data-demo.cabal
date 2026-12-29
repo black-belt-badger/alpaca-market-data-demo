@@ -38,6 +38,7 @@ extra-source-files:
     .github/workflows/ci.yml
 extra-doc-files:
     README.md
+    AGENTS.md
     CHANGELOG.md
     REHEARSAL.md
     FIXTURE-PROVENANCE.md
