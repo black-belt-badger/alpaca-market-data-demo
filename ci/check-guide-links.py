@@ -8,7 +8,7 @@ import sys
 root = Path(sys.argv[1]).resolve(strict=True)
 guides = (
     "README.md", "CONTRIBUTING.md", "REHEARSAL.md", "FIXTURE-PROVENANCE.md",
-    ".agents/workflow-v1.md", ".agents/reviewer-brief.md",
+    "AGENTS.md", ".agents/workflow-v1.md", ".agents/reviewer-brief.md",
 )
 for guide in guides:
     source = root / guide

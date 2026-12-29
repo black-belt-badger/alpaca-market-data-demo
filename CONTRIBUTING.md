@@ -1,6 +1,7 @@
 # Contributing to alpaca-market-data-demo
 
-Read the [working agreement](.agents/workflow-v1.md) and
+See [Human decisions and agent reviews](AGENTS.md#human-decisions-and-agent-reviews)
+for approval and delegation. Read the [working agreement](.agents/workflow-v1.md) and
 [reviewer brief](.agents/reviewer-brief.md). The bars example runs from the installed executable without an account
 or a source tree. Check both a successful replay and a bad second page.
 
