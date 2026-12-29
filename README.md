@@ -1,0 +1,94 @@
+# alpaca-market-data-demo
+
+Follow two stock symbols from paginated history into a minute-bar stream.
+The default command runs locally on synthetic data. It requires no Alpaca account.
+
+## Run from a checkout
+
+Check out [alpaca-market-data-api](https://github.com/black-belt-badger/alpaca-market-data-api),
+[alpaca-market-data-client](https://github.com/black-belt-badger/alpaca-market-data-client) and
+[alpaca-market-data-demo](https://github.com/black-belt-badger/alpaca-market-data-demo) as sibling
+directories. The verified pair is API `a1d5d9f7688f0744b4ca675d29ccab72d5c8f0e7` and Client `c467483e3c483efd015c921f1ff7612c4e0b76e7`. Existing callers should use the renamed executable and sibling directories shown below. From `alpaca-market-data-demo`, use GHC 9.10.3 and either command.
+
+```sh
+cabal run exe:alpaca-market-data-demo
+stack run alpaca-market-data-demo
+```
+
+The first build may download dependencies. The executable finds its
+packaged fixtures through Cabal, independent of the working directory.
+
+## What to look for
+
+1. **Pagination.** The first HTTP response contains only AAPL. Its token
+   leads to MSFT on page two. The limit applies across all symbols.
+2. **Subscription.** After authentication, the server confirms both symbols.
+   The next frame contains two minute bars. The application receives both.
+3. **Recovery.** The first recording ends, simulating a disconnect. The
+   client reports a possible gap, authenticates again and waits for a new
+   acknowledgement. AAPL resumes at 15:04 UTC. The missing minute is visible
+   because restoring a subscription does not repair historical data.
+
+The [application](#packaged-consumer-examples) uses the public libraries throughout.
+`alpaca-market-data-api` describes requests, interprets response bytes and tracks
+subscription state. `alpaca-market-data-client` handles paging, transport, timeouts and
+reconnects. The demo chooses symbols, formats results and decides when to stop.
+Each line of a session fixture is one synthetic WebSocket frame.
+
+## Optional read-only network runs
+
+| Command after installation | Data | Credentials |
+| --- | --- | --- |
+| `alpaca-market-data-demo --live-crypto` | BTC/USD history for four minutes on 2 January 2025 | None |
+| `alpaca-market-data-demo --live-stocks` | AAPL and MSFT history on IEX for the first two minutes of the example | Alpaca key pair with IEX access |
+| `alpaca-market-data-demo --live-test` | One FAKEPACA minute bar on Alpaca's test stream | Alpaca key pair |
+
+From a checkout, use `cabal run exe:alpaca-market-data-demo -- --live-crypto` or
+`stack run alpaca-market-data-demo -- --live-crypto`. Substitute the desired flag.
+The last two commands read `APCA_API_KEY_ID` and `APCA_API_SECRET_KEY`
+from the environment. The test stream runs outside market hours.
+It can take a minute for the first bar to arrive. The client allows one
+reconnect in this example. All modes are restricted to market data.
+
+[Historical bars](https://docs.alpaca.markets/us/reference/stockbars)
+and [WebSocket test stream](https://docs.alpaca.markets/us/docs/streaming-market-data).
+
+## Rehearse the free operations offline
+
+Run the installed executable from any directory.
+
+```sh
+alpaca-market-data-demo --rehearse
+alpaca-market-data-demo --rehearse 'WebSocket /v1beta1/indicative'
+```
+
+The rehearsal checks 49 REST routes, corporate-action SSE and nine
+production WebSocket paths across five families. The FAKEPACA test path
+has its own check. Each line identifies a scenario and its result. The
+summary counts failed scenarios and the command exits nonzero on any
+failure. A prefix selects matching scenario names, with an error for a
+prefix that matches none. These recordings use synthetic data and require
+no account, credentials or network.
+
+The package test suite runs the complete replay. The full verification
+also builds the three distributions and exercises separate public Client
+consumers against isolated local peers. While the Demo is private, hosted
+CI checks metadata and packaged fixtures. See the [contributor guide](#packaged-guides)
+and [coverage record](#packaged-guides) for reproduction and the remaining
+release checks.
+
+MIT licensed. Marek Dudek directed the project. OpenAI Codex wrote the initial implementation.
+
+## Files in the source distribution
+
+On Hackage, open **Downloads → browse** to view the files at the paths below.
+The same paths are available in the unpacked source archive.
+
+### Packaged consumer examples
+
+- `app/Main.hs`
+
+### Packaged guides
+
+- `CONTRIBUTING.md`
+- `REHEARSAL.md`

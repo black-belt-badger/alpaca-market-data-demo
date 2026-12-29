@@ -1,0 +1,77 @@
+# Additional REST expectations for the Client revision in library-revisions.
+# Source: scripts/{check-history-runtime,stock_cases,basic_cases,event_cases}.py.
+# Columns (tab-separated): runtime, operation(s), case(s), exact result.
+# Each operation runs every listed case. 'both' expands to default and threaded.
+# A repeated case denotes distinct scenarios with the same reported label and result.
+# The fixture-derived baseline and alternate crypto locations are in reconcile-peers.py.
+both	crypto	close-last-field,close-list,close-lower,close-repeated,close-title,delimited-1.0,delimited-1.1,keep-alive,pages,persistent-chunked,persistent-chunked-tabs	Right 2
+both	crypto	combined-limit	Left HistoryBodyTooLarge
+both	crypto	chunk-trailers,delimited-close-1.0,delimited-close-1.1,equal-lengths,split	Right 1
+both	crypto	invalid-json-tail	Left MalformedHistoryPage
+both	crypto	chunk-crlf,chunk-size,conflicting-lengths,too-many-fields,trailing,truncated	Left HistoryTransportError
+both	crypto,stock	forbidden	Left (HistoryStatus 403)
+both	stock	close-chunked,close-chunked-tabs,pages	Right 2
+threaded	Basic/Budget,Event/Budget	feedback	Left (RateLimited (RateLimit {requestsPerMinute = Just 120, requestsRemaining = Just 0, resetEpochSeconds = Just 1700000001})) Nothing Right ()
+threaded	Basic/Cancel	cancel	Nothing Right [False]
+threaded	Basic/CryptoBars	anonymous,day,hour,minutes,month,week,year	Right [False]
+threaded	Basic/CryptoBars,Basic/CryptoLatestBars,Basic/CryptoLatestOrderbooks,Basic/CryptoLatestQuotes,Basic/CryptoLatestTrades,Basic/CryptoQuotes,Basic/CryptoSnapshots,Basic/CryptoTrades,Basic/MostActives,Basic/Movers,Basic/News,Basic/OptionChain,Basic/OptionLatestQuotes,Basic/OptionLatestTrades,Basic/OptionMetaConditions,Basic/OptionMetaExchanges,Basic/OptionSnapshots,Basic/OptionTrades,Basic/optionBars,Event/CorporateActions,Event/EventContractBars,Event/EventContractLatestBars,Event/EventContractLatestQuotes,Event/EventContractLatestTrades,Event/EventContractQuotes,Event/EventContractSnapshots,Event/EventContractTrades,Event/ListEventContractCategories,Event/ListEventContractContracts,Event/ListEventContractEvents,Event/ListEventContractSeries	404	Left (HistoryStatus 404)
+threaded	Basic/CryptoBars,Basic/CryptoLatestBars,Basic/CryptoLatestOrderbooks,Basic/CryptoLatestQuotes,Basic/CryptoLatestTrades,Basic/CryptoQuotes,Basic/CryptoSnapshots,Basic/CryptoTrades,Basic/MostActives,Basic/Movers,Basic/News,Basic/OptionChain,Basic/OptionLatestQuotes,Basic/OptionLatestTrades,Basic/OptionMetaConditions,Basic/OptionMetaExchanges,Basic/OptionSnapshots,Basic/OptionTrades,Basic/optionBars,Event/CorporateActions,Event/EventContractBars,Event/EventContractLatestBars,Event/EventContractLatestQuotes,Event/EventContractLatestTrades,Event/EventContractQuotes,Event/EventContractSnapshots,Event/EventContractTrades,Event/ListEventContractCategories,Event/ListEventContractContracts,Event/ListEventContractEvents,Event/ListEventContractSeries	quota	Left (RateLimited (RateLimit {requestsPerMinute = Just 120, requestsRemaining = Just 0, resetEpochSeconds = Just 1700000001}))
+threaded	Basic/CryptoBars,Basic/CryptoLatestBars,Basic/CryptoLatestOrderbooks,Basic/CryptoLatestQuotes,Basic/CryptoLatestTrades,Basic/CryptoQuotes,Basic/CryptoSnapshots,Basic/CryptoTrades,Basic/MostActives,Basic/Movers,Basic/News,Basic/OptionChain,Basic/OptionLatestQuotes,Basic/OptionLatestTrades,Basic/OptionMetaConditions,Basic/OptionMetaExchanges,Basic/OptionSnapshots,Basic/OptionTrades,Basic/optionBars,Event/CorporateActions,Event/EventContractBars,Event/EventContractLatestBars,Event/EventContractLatestQuotes,Event/EventContractLatestTrades,Event/EventContractQuotes,Event/EventContractSnapshots,Event/EventContractTrades,Event/ListEventContractCategories,Event/ListEventContractContracts,Event/ListEventContractEvents,Event/ListEventContractSeries,crypto	400	Left (HistoryStatus 400)
+threaded	Basic/CryptoBars,Basic/CryptoLatestBars,Basic/CryptoLatestOrderbooks,Basic/CryptoLatestQuotes,Basic/CryptoLatestTrades,Basic/CryptoQuotes,Basic/CryptoSnapshots,Basic/CryptoTrades,Basic/MostActives,Basic/Movers,Basic/News,Basic/OptionChain,Basic/OptionLatestQuotes,Basic/OptionLatestTrades,Basic/OptionMetaConditions,Basic/OptionMetaExchanges,Basic/OptionSnapshots,Basic/OptionTrades,Basic/optionBars,Event/CorporateActions,Event/EventContractBars,Event/EventContractLatestBars,Event/EventContractLatestQuotes,Event/EventContractLatestTrades,Event/EventContractQuotes,Event/EventContractSnapshots,Event/EventContractTrades,Event/ListEventContractCategories,Event/ListEventContractContracts,Event/ListEventContractEvents,Event/ListEventContractSeries,crypto	401	Left (HistoryStatus 401)
+threaded	Basic/CryptoBars,Basic/CryptoLatestBars,Basic/CryptoLatestOrderbooks,Basic/CryptoLatestQuotes,Basic/CryptoLatestTrades,Basic/CryptoQuotes,Basic/CryptoSnapshots,Basic/CryptoTrades,Basic/MostActives,Basic/Movers,Basic/News,Basic/OptionChain,Basic/OptionLatestQuotes,Basic/OptionLatestTrades,Basic/OptionMetaConditions,Basic/OptionMetaExchanges,Basic/OptionSnapshots,Basic/OptionTrades,Basic/optionBars,Event/CorporateActions,Event/EventContractBars,Event/EventContractLatestBars,Event/EventContractLatestQuotes,Event/EventContractLatestTrades,Event/EventContractQuotes,Event/EventContractSnapshots,Event/EventContractTrades,Event/ListEventContractCategories,Event/ListEventContractContracts,Event/ListEventContractEvents,Event/ListEventContractSeries,crypto	500	Left (HistoryStatus 500)
+threaded	Basic/CryptoBars,Basic/CryptoQuotes,Basic/CryptoTrades,Basic/News,Basic/OptionChain,Basic/OptionSnapshots,Basic/OptionTrades,Basic/optionBars	cap	Right [True]
+threaded	Basic/CryptoBars,Basic/CryptoQuotes,Basic/CryptoTrades,Basic/News,Basic/OptionChain,Basic/OptionSnapshots,Basic/OptionTrades,Basic/optionBars,Event/CorporateActions,Event/EventContractBars,Event/EventContractQuotes,Event/EventContractTrades,Event/ListEventContractContracts,Event/ListEventContractEvents,Event/ListEventContractSeries,StockTrades,crypto	cycle	Left RepeatedPageToken
+threaded	Basic/CryptoBars,Basic/CryptoQuotes,Basic/CryptoTrades,Basic/News,Basic/OptionTrades,Basic/optionBars,Event/CorporateActions,Event/EventContractBars,Event/EventContractQuotes,Event/EventContractTrades,Event/ListEventContractContracts,Event/ListEventContractEvents,Event/ListEventContractSeries	403,later	Left (HistoryStatus 403)
+threaded	Basic/CryptoBars,Basic/CryptoQuotes,Basic/CryptoTrades,Basic/OptionChain,Basic/OptionSnapshots,Basic/OptionTrades,Basic/optionBars,StockTrades	cursor,cursor,malformed	Left MalformedHistoryPage
+threaded	Basic/CryptoLatestBars,Basic/CryptoLatestOrderbooks,Basic/CryptoLatestQuotes,Basic/CryptoLatestTrades,Basic/CryptoSnapshots,Basic/MostActives,Basic/Movers,Basic/News,Basic/OptionChain,Basic/OptionLatestQuotes,Basic/OptionLatestTrades,Basic/OptionMetaConditions,Basic/OptionMetaExchanges,Basic/OptionSnapshots,Basic/OptionTrades,Basic/optionBars,Event/CorporateActions,Event/EventContractBars,Event/EventContractLatestBars,Event/EventContractLatestQuotes,Event/EventContractLatestTrades,Event/EventContractQuotes,Event/EventContractSnapshots,Event/EventContractTrades,Event/ListEventContractCategories,Event/ListEventContractContracts,Event/ListEventContractEvents,Event/ListEventContractSeries,MissingAuth	anonymous	Left MissingHistoryCredentials
+threaded	Basic/CryptoLatestBars,Basic/CryptoLatestOrderbooks,Basic/CryptoLatestQuotes,Basic/CryptoLatestTrades,Basic/CryptoSnapshots,Basic/MostActives,Basic/Movers,Basic/OptionLatestQuotes,Basic/OptionLatestTrades,Basic/OptionMetaConditions,Basic/OptionMetaExchanges,StockAuctionSingle,StockAuctions,StockBarSingle,StockBars,StockLatestBarSingle,StockLatestBars,StockLatestQuoteSingle,StockLatestQuotes,StockLatestTradeSingle,StockLatestTrades,StockMetaConditions,StockMetaExchanges,StockQuoteSingle,StockQuotes,StockSnapshotSingle,StockSnapshots,StockTradeSingle,crypto	malformed	Left MalformedHistoryPage
+threaded	Basic/CryptoLatestBars,Basic/CryptoLatestOrderbooks,Basic/CryptoLatestQuotes,Basic/CryptoLatestTrades,Basic/CryptoSnapshots,Basic/MostActives,Basic/Movers,Basic/OptionMetaConditions,Basic/OptionMetaExchanges,Event/EventContractLatestBars,Event/EventContractLatestQuotes,Event/EventContractLatestTrades,Event/EventContractSnapshots,Event/ListEventContractCategories	403	Left (HistoryStatus 403)
+threaded	Basic/CryptoQuotes,Basic/CryptoTrades	anonymous	Right [False]
+threaded	Basic/Invalid,Event/Invalid	invalid	Left (InvalidHistoryRequest "too many symbols")
+threaded	Basic/News	both,bounds,exclude,gzip,include,neither,no-include,only-content	Right [False]
+threaded	Basic/News	cursor,cursor,images,malformed	Left MalformedHistoryPage
+threaded	Basic/News,Event/CorporateActions	bounds,gzip	Left HistoryBodyTooLarge
+threaded	Basic/News,Event/CorporateActions,Event/EventContractBars,Event/EventContractLatestBars,Event/EventContractLatestQuotes,Event/EventContractLatestTrades,Event/EventContractQuotes,Event/EventContractSnapshots,Event/EventContractTrades,Event/ListEventContractCategories,Event/ListEventContractContracts,Event/ListEventContractEvents,Event/ListEventContractSeries	redirect	Left (HistoryStatus 302)
+threaded	Basic/News,Event/CorporateActions,crypto	timeout	Left HistoryTimeout
+threaded	Basic/OptionChain,Basic/OptionSnapshots	403,later,opra	Left (HistoryStatus 403)
+threaded	Basic/OptionLatestQuotes,Basic/OptionLatestTrades	403,opra	Left (HistoryStatus 403)
+threaded	Basic/OptionLatestQuotes,Basic/OptionLatestTrades	hundred,one	Right ()
+threaded	Basic/OptionSnapshots,Basic/OptionTrades	hundred,one	Right [False]
+threaded	Basic/Resume	resume	Right [False]
+threaded	Basic/optionBars	day,hour,hundred,minutes,month,one,week,year	Right [False]
+threaded	CancelBody	cancel	Nothing Right ()
+threaded	Concurrent	concurrent	Right () Right ()
+threaded	Event/Cancel	cancel	Nothing Right [(False,False)]
+threaded	Event/CorporateActions	bounds,gzip	Right [(False,False)]
+threaded	Event/CorporateActions	capital_gains_distributions,cash_dividends,cash_mergers,decimal-string,empty-token,forward_splits,invalid-token,malformed,missing,missing-token,name_changes,partial_calls,redemptions,reorganizations,reverse_splits,rights_distributions,spin_offs,stock_and_cash_mergers,stock_dividends,stock_mergers,unit_splits,worthless_removals	Left MalformedHistoryPage
+threaded	Event/CorporateActions	complete	Right [(True,False),(False,True)]
+threaded	Event/CorporateActions,Event/EventContractBars,Event/EventContractLatestBars,Event/EventContractLatestQuotes,Event/EventContractLatestTrades,Event/EventContractQuotes,Event/EventContractSnapshots,Event/EventContractTrades,Event/ListEventContractCategories,Event/ListEventContractContracts,Event/ListEventContractEvents,Event/ListEventContractSeries	201	Left (HistoryStatus 201)
+threaded	Event/CorporateActions,Event/EventContractBars,Event/EventContractQuotes,Event/EventContractTrades,Event/ListEventContractContracts,Event/ListEventContractEvents,Event/ListEventContractSeries	cap	Right [(True,False)]
+threaded	Event/EventContractBars	day,hour,minutes,month,thousand,week,year	Right [(False,False)]
+threaded	Event/EventContractBars,Event/EventContractQuotes,Event/EventContractTrades,Event/ListEventContractContracts,Event/ListEventContractEvents,Event/ListEventContractSeries	empty-token,invalid-token,malformed,missing,missing-token	Left MalformedHistoryPage
+threaded	Event/EventContractLatestBars,Event/EventContractLatestQuotes,Event/EventContractLatestTrades,Event/EventContractSnapshots	thousand	Right False
+threaded	Event/EventContractLatestBars,Event/EventContractLatestQuotes,Event/EventContractLatestTrades,Event/EventContractSnapshots,Event/ListEventContractCategories	malformed,missing	Left MalformedHistoryPage
+threaded	Event/EventContractQuotes,Event/EventContractTrades	thousand	Right [(False,False)]
+threaded	Event/InvalidDates	dates	Left (InvalidHistoryRequest "start must not be after end")
+threaded	Event/ListEventContractEvents	open	Right [(False,False)]
+threaded	Event/Resume	resume	Right [(False,True)]
+threaded	InvalidAuction	invalid	Left (InvalidHistoryRequest "auctions require SIP")
+threaded	RecentSIP,StockAuctionSingle,StockAuctions,StockBarSingle,StockBars,StockLatestBarSingle,StockLatestBars,StockLatestQuoteSingle,StockLatestQuotes,StockLatestTradeSingle,StockLatestTrades,StockMetaConditions,StockMetaExchanges,StockQuoteSingle,StockQuotes,StockSnapshotSingle,StockSnapshots,StockTradeSingle,StockTrades	forbidden	Left (HistoryStatus 403)
+threaded	Resume	cap	Right 1
+threaded	SharedBudget	feedback	Left (RateLimited (RateLimit {requestsPerMinute = Just 120, requestsRemaining = Just 0, resetEpochSeconds = Just 1700000001})) Nothing Right 1
+threaded	StockMetaExchanges	bounds,bounds	Left HistoryBodyTooLarge
+threaded	StockMetaExchanges	bounds,bounds	Right ()
+threaded	StockTrades	closing	Right 2
+threaded	StockTrades	status	Left (HistoryStatus 302)
+threaded	StockTrades	status	Left (HistoryStatus 400)
+threaded	StockTrades	status	Left (HistoryStatus 401)
+threaded	StockTrades	status	Left (HistoryStatus 404)
+threaded	StockTrades	status	Left (HistoryStatus 500)
+threaded	crypto	302	Left (HistoryStatus 302)
+threaded	crypto	cancel	Nothing Right 1
+threaded	crypto	compressed,oversized,wire-limit	Left HistoryBodyTooLarge
+threaded	crypto	exact,gzip-exact	Right 1
+threaded	crypto	feedback	Right 2
+threaded	crypto	quota	Left (RateLimited (RateLimit {requestsPerMinute = Just 45, requestsRemaining = Just 0, resetEpochSeconds = Just 1700000012}))
+threaded	crypto	shared	Right 1 Right 1
+threaded	crypto	stale,upgrade	Left HistoryTransportError

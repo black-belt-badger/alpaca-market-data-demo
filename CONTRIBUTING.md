@@ -1,0 +1,120 @@
+# Contributing to alpaca-market-data-demo
+
+Read the [working agreement](.agents/workflow-v1.md) and
+[reviewer brief](.agents/reviewer-brief.md). For the original bars example
+in [Demo #1](https://github.com/black-belt-badger/alpaca-market-data-demo/issues/1),
+the caller is someone running the installed executable without an account
+or a source tree. Check both a successful replay and a bad second page.
+
+## Rebuild from Git
+
+Use Bash on Linux with Git, GNU tar, coreutils, diffutils, sed, grep,
+GHC 9.10.3, cabal-install 3.16.1.0 and Hpack 0.39.6. Start at the Demo
+repository root on the commit under review. The [CI pins](.github/workflows/ci.yml)
+select the two libraries. All three packages can have the same version
+across different commits, so record the revisions and archive hashes.
+
+The full rehearsal needs Git repositories with the revisions listed in
+[the archive pins](ci/library-revisions), a populated Cabal cache and Stack
+3.11.1 with the dependencies in `stack.yaml.lock`. Use a Stack root
+prepared for the same GHC executable. Python 3, OpenSSL, a C compiler,
+`ip` and Linux user/network namespaces are required for the local peer checks.
+The verifier requires a new output directory and a temporary directory
+(`TMPDIR`, defaulting to `/tmp`) outside the checkout.
+
+With the Demo checkout on the commit under review and its two sibling Git
+repositories available locally, run the full disconnected check.
+
+```bash
+set -euo pipefail
+export CABAL_OFFLINE=1 VERIFY_HPACK=1 VERIFY_STACK=1
+# Set STACK_ROOT to the prepared cache and put the matching GHC on PATH.
+# Optionally set LIBRARY_REPOS to the directory containing the sibling repositories.
+work=$(mktemp -d "$HOME/market-data-review.XXXXXXXX")
+bash ci/loopback-only.sh bash ci/verify.sh "$work/receipt" 2>&1 | tee "$work/verify.log"
+(cd "$work/receipt" && sha256sum -c SHA256SUMS)
+```
+
+The verifier exports each pinned library from its Git object and the Demo
+from its checked-out commit. It packages and tests all three outside the
+checkout, installs the Demo with Cabal, compares packaged fixtures and
+checks the installed commands from an empty directory. It verifies a bad
+second history page and changed typed REST observations, including the
+remaining scenario results after the affected scenarios fail. With `VERIFY_STACK=1`,
+it tests fresh extractions of the same archives with the locked Stack plan,
+compares the installed output and reconciles the separate public runtime
+consumers against the route and transport inventory. The wrapper verifies
+that only loopback is configured before the checks run. A missing cache
+or unavailable namespace fails the full command.
+
+To verify a delivery preview, use a private Git index to stage the
+candidate and export its tree into an empty directory, then run that
+export's script with `DEMO_TREE` set to the tree ID and
+`DEMO_OBJECT_REPO` set to the originating Git checkout. Keep the output
+and temporary directories outside both the export and the originating
+checkout. The script compares the export with the tree before packaging.
+Use the same library pins,
+toolchain, Cabal index state and archive digests in each review. Hosted CI
+can populate the Cabal dependencies on public repositories. Its private
+archive job alone does not satisfy this rehearsal.
+
+## Inspect the installed caller
+
+Use the same shell and the retained directory. The positive runs have an
+empty environment, so Cabal must find the installed data files itself.
+
+```bash
+(
+  cd "$work/receipt/empty"
+  env -i ../bin/alpaca-market-data-demo --help
+  env -i ../bin/alpaca-market-data-demo > ../default.again
+  env -i ../bin/alpaca-market-data-demo --offline > ../offline.again
+  cmp ../default.again ../offline.again
+  cmp ../offline.again ../offline.log
+  env -i ../bin/alpaca-market-data-demo --rehearse | cmp - ../rehearsal.log
+  cat ../offline.log
+)
+```
+
+The [four synthetic recordings](fixtures) are the inputs to
+[`replayBars` and `replayStream`](app/Main.hs). Each JSONL line represents
+one WebSocket frame. Expect exit 0 and the following sequence on 2 January
+2025, in UTC.
+
+1. The first page contains two AAPL bars at 15:00 and 15:01. Its token
+   leads to two MSFT bars at the same times. Page two ends history.
+2. The IEX subscription is confirmed before a single frame delivers AAPL
+   and MSFT at 15:02. The first session ends with a possible gap.
+3. After reconnecting, the subscription is confirmed again. AAPL resumes
+   at 15:04. There is no backfill for 15:03. The third bar ends the replay.
+
+For the negative control the verifier copies the archived fixtures into
+`receipt/invalid/fixtures`. In `history-2.json` it changes only the first
+MSFT volume from `"v":756` to `"v":"756"`. The JSON remains valid.
+Repeat the failing invocation with Cabal's data directory override.
+
+```bash
+(
+  cd "$work/receipt/empty"
+  status=0
+  env -i alpaca_market_data_demo_datadir="$work/receipt/invalid" \
+    ../bin/alpaca-market-data-demo --offline > ../bad.out 2> ../bad.err || status=$?
+  test "$status" -eq 1
+  printf '%s\n' 'History failed: MalformedHistoryPage' | diff -u - ../bad.err
+  head -n 1 ../offline.log | diff -u - ../bad.out
+  env -i alpaca_market_data_demo_datadir="$work/receipt/alpaca-market-data-demo" \
+    ../bin/alpaca-market-data-demo --offline | cmp - ../offline.log
+)
+```
+
+Only the banner should reach stdout. A missing file, a partial history or
+a stream starting after the error fails this check. Keep receipts local.
+
+## Quick checks
+
+From `$work/receipt/alpaca-market-data-demo`, use `cabal run exe:alpaca-market-data-demo -- --offline`
+and `cabal test all --enable-tests` for quick checks. Stack users can run
+`stack run alpaca-market-data-demo -- --offline` with Stack 3.11.1 and the
+locked LTS 24.67 snapshot. Make edits in your Git checkout. After changing
+`package.yaml`, run `hpack --force` there and review the generated Cabal
+diff. Commit intended changes before repeating the Git export.

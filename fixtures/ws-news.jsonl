@@ -1,0 +1,5 @@
+[{"T":"success","msg":"connected"}]
+[{"T":"success","msg":"authenticated"}]
+[{"T":"n","id":42,"headline":"Synthetic","source":"test","symbols":["MSFT","AAPL"],"content":"","created_at":"2026-03-02T15:00:00.123456789Z","updated_at":"2026-03-02T15:00:00.123456789Z"}]
+[{"T":"subscription","news":["AAPL"]}]
+[{"T": "n", "id": 42, "headline": "Synthetic", "source": "test", "symbols": ["MSFT", "AAPL"], "content": "", "created_at": "2026-03-02T15:00:00.123456789Z", "updated_at": "2026-03-02T15:00:00.123456789Z"}, {"T": "n", "id": 42, "headline": "Synthetic", "source": "test", "symbols": ["MSFT", "AAPL"], "content": "<p>Synthetic</p>", "created_at": "2026-03-02T15:00:00.123456789Z", "updated_at": "2026-03-02T15:00:01.123456789Z"}, {"T": "new", "extra": 9}, {"T": "n", "id": 42, "headline": "Synthetic", "source": "test", "symbols": ["MSFT", "AAPL"], "content": "", "created_at": "2026-03-02T15:00:00.123456789Z", "updated_at": "2026-03-02T15:00:00.123456789Z"}]

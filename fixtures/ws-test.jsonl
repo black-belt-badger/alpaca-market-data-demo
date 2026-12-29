@@ -1,0 +1,5 @@
+[{"T":"success","msg":"connected"}]
+[{"T":"success","msg":"authenticated"}]
+[{"T":"t","S":"FAKEPACA","t":"2026-03-02T15:00:00.123456789Z","i":71,"p":3.125,"s":2}]
+[{"T":"subscription","trades":["FAKEPACA"],"quotes":["FAKEPACA"],"bars":["FAKEPACA"],"corrections":["FAKEPACA"],"cancelErrors":["FAKEPACA"]}]
+[{"T": "t", "S": "FAKEPACA", "t": "2026-03-02T15:00:00.123456789Z", "i": 71, "p": 3.125, "s": 2}, {"T": "q", "S": "FAKEPACA", "t": "2026-03-02T15:00:00.123456789Z", "bp": 3, "ap": 4, "bs": 2, "as": 2}, {"T": "b", "S": "FAKEPACA", "t": "2026-03-02T15:00:00.123456789Z", "o": 3, "h": 5, "l": 2, "c": 4, "v": 7, "n": 2}, {"T": "c", "S": "FAKEPACA", "t": "2026-03-02T15:00:00.123456789Z", "oi": 71, "op": 3, "os": 2, "oc": [], "ci": 72, "cp": 4, "cs": 2, "cc": []}, {"T": "x", "S": "FAKEPACA", "t": "2026-03-02T15:00:00.123456789Z", "i": 72, "p": 4, "s": 2, "a": "C"}, {"T": "x", "S": "FAKEPACA", "t": "2026-03-02T15:00:00.123456789Z", "i": 72, "p": 4, "s": 2, "a": "E"}, {"T": "new", "extra": 9}, {"T": "t", "S": "FAKEPACA", "t": "2026-03-02T15:00:00.123456789Z", "i": 71, "p": 3.125, "s": 2}]

@@ -1,0 +1,47 @@
+name: alpaca-market-data-demo
+version: 0.1.0.0
+synopsis: Replay and inspect historical and streaming Alpaca bars
+description: |
+  A terminal walkthrough of historical pagination, WebSocket acknowledgements
+  and reconnects. Includes synthetic stock bars and opt-in read-only examples
+  running against Alpaca market data through alpaca-market-data-client and alpaca-market-data-api.
+category: Finance
+github: black-belt-badger/alpaca-market-data-demo
+author: Marek Dudek
+maintainer: "Marek Dudek <marek.dudek@gmail.com>"
+copyright: "2026 Marek Dudek"
+license: MIT
+license-file: LICENSE
+tested-with: GHC == 9.10.3
+language: Haskell2010
+verbatim:
+  cabal-version: 3.0
+ghc-options: [-Wall, -Wcompat]
+extra-doc-files: [README.md, CHANGELOG.md, REHEARSAL.md, FIXTURE-PROVENANCE.md, CONTRIBUTING.md, .agents/workflow-v1.md, .agents/reviewer-brief.md]
+extra-source-files: [package.yaml, cabal.project, stack.yaml, stack.yaml.lock, ci/verify.sh, ci/test-build-paths.sh, ci/library-revisions, ci/fixture-sha256sums, ci/loopback-only.sh, ci/verify-stack.sh, ci/reconcile-peers.py, ci/rest-peer-variants.tsv, ci/check-guide-links.py, .github/workflows/ci.yml]
+data-files: [fixtures/*.json, fixtures/*.jsonl, fixtures/*.txt, fixtures/*.hex, fixtures/*.sse]
+dependencies: [base >= 4.20 && < 4.21]
+executables:
+  alpaca-market-data-demo:
+    main: Main.hs
+    source-dirs: app
+    ghc-options: -threaded
+    generated-other-modules: [Paths_alpaca_market_data_demo]
+    dependencies:
+      - alpaca-market-data-client == 0.1.0.*
+      - alpaca-market-data-api == 0.1.0.*
+      - aeson >= 2.2 && < 2.3
+      - bytestring >= 0.12 && < 0.13
+      - containers >= 0.7 && < 0.8
+      - text >= 2.1 && < 2.2
+      - time >= 1.12 && < 1.13
+tests:
+  spec:
+    main: Spec.hs
+    source-dirs: test
+    generated-other-modules: [Paths_alpaca_market_data_demo]
+    dependencies:
+      - process >= 1.6 && < 1.7
+      - hspec >= 2.11 && < 2.12
+    build-tools:
+      - alpaca-market-data-demo:alpaca-market-data-demo

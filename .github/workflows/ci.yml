@@ -1,0 +1,48 @@
+name: Verify package
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  archive:
+    name: Check metadata and packaged recordings
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: cabal check
+      - run: bash ci/test-build-paths.sh
+      - run: cabal sdist --ignore-project -o archive
+      - name: Compare packaged fixtures with checkout
+        run: |
+          tar -xzf archive/alpaca-market-data-demo-*.tar.gz -C archive
+          diff -r fixtures archive/alpaca-market-data-demo-*/fixtures
+          python3 ci/check-guide-links.py archive/alpaca-market-data-demo-*/
+  integration:
+    name: Build and test all three source distributions
+    # The per-repository token cannot read private sibling repositories.
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          path: alpaca-market-data-demo
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: black-belt-badger/alpaca-market-data-api
+          ref: a1d5d9f7688f0744b4ca675d29ccab72d5c8f0e7
+          path: alpaca-market-data-api
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: black-belt-badger/alpaca-market-data-client
+          ref: c467483e3c483efd015c921f1ff7612c4e0b76e7
+          path: alpaca-market-data-client
+          persist-credentials: false
+      - uses: haskell-actions/setup@0f8e8c99d88aeb3fbfd523f1ef2c6f762d10d64d
+        with:
+          ghc-version: '9.10.3'
+          cabal-version: '3.16.1.0'
+      - run: bash ci/verify.sh
+        working-directory: alpaca-market-data-demo

@@ -1,0 +1,4 @@
+[{"T":"success","msg":"connected"}]
+[{"T":"success","msg":"authenticated"}]
+[{"T":"subscription","bars":["AAPL","MSFT"],"trades":[],"quotes":[],"updatedBars":[],"dailyBars":[]}]
+[{"T":"b","S":"AAPL","t":"2025-01-02T15:02:00Z","o":241.75,"h":242.75,"l":241.5,"c":242.5,"v":670,"n":20,"vw":242.12},{"T":"b","S":"MSFT","t":"2025-01-02T15:02:00Z","o":421.5,"h":422,"l":420,"c":421.25,"v":509,"n":13,"vw":421.05}]
