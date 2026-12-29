@@ -1,8 +1,7 @@
 # GH-42.12 offline coverage record
 
-[Demo #1](https://github.com/black-belt-badger/alpaca-market-data-demo/issues/1) tracks acceptance.
-The reference is the 27 December 2026 Arkalos free-operation inventory
-and transport matrix. [The library revisions](ci/library-revisions) are fixed
+The [rehearsal verifier](ci/verify.sh) checks the installed executable.
+The [API coverage guide](https://hackage.haskell.org/package/alpaca-market-data-api-0.1.0.0) describes the free Market Data contracts. [The library revisions](ci/library-revisions) are fixed
 for this rehearsal. Run the [full verification](CONTRIBUTING.md#rebuild-from-git)
 to obtain receipts for a particular Demo tree.
 

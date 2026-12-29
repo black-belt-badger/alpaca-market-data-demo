@@ -1,9 +1,7 @@
 # Contributing to alpaca-market-data-demo
 
 Read the [working agreement](.agents/workflow-v1.md) and
-[reviewer brief](.agents/reviewer-brief.md). For the original bars example
-in [Demo #1](https://github.com/black-belt-badger/alpaca-market-data-demo/issues/1),
-the caller is someone running the installed executable without an account
+[reviewer brief](.agents/reviewer-brief.md). The bars example runs from the installed executable without an account
 or a source tree. Check both a successful replay and a bad second page.
 
 ## Rebuild from Git

@@ -19,8 +19,7 @@ git hash-object .agents/workflow-v1.md
 ```
 
 Check the commit messages and PR for unintended closing references. Compare
-the agreement blob with `49e981ca58bfcef2270fd1962835c004e97336af` from
-[Demo #3](https://github.com/black-belt-badger/alpaca-market-data-demo/issues/3).
+the agreement blob with the [working agreement](workflow-v1.md) at the base commit.
 Compare both library SHAs with [the workflow at this head](../.github/workflows/ci.yml).
 Run [Rebuild from Git](../CONTRIBUTING.md#rebuild-from-git) and
 [Inspect the installed caller](../CONTRIBUTING.md#inspect-the-installed-caller).
@@ -58,8 +57,7 @@ Run [Rebuild from Git](../CONTRIBUTING.md#rebuild-from-git) and
 Keep one dated PR handoff with base, head, diff, tools, inputs, commands,
 hashes, counts, run links, failures, coverage limits, release availability
 and next owner. Omit private paths and raw logs. Record any second library
-pair separately. The bars replay covers one part of
-[Demo #1](https://github.com/black-belt-badger/alpaca-market-data-demo/issues/1).
+pair separately. The [coverage record](../REHEARSAL.md) lists the evidence for the bars replay.
 Keep the [separate release gates](../REHEARSAL.md) pending until their evidence
 is available.
 

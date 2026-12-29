@@ -1,0 +1,2 @@
+# SSE fixtures intentionally mix line endings and end records with blank lines.
+fixtures/*.sse -text whitespace=blank-at-eol,space-before-tab,cr-at-eol,-blank-at-eof
