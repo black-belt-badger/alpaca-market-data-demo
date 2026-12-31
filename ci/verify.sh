@@ -122,7 +122,7 @@ cat "$work/offline.log"
 env -i "$exe" --rehearse > "$work/rehearsal.log"
 (
   cd "$work"
-  cabal exec "${cabal_flags[@]}" -- runghc -package=aeson -Wall -Werror \
+  cabal exec "${cabal_flags[@]}" -- runghc -Wall -Werror \
     alpaca-market-data-demo/ci/ReconcilePeers.hs alpaca-market-data-demo/ci/rest-peer-variants.tsv \
     "$work" --installed-rest-only
 )
