@@ -121,10 +121,11 @@ diff. Commit intended changes before repeating the Git export.
 ### Python guard
 
 CI checks the Git index and freshly built Cabal and Stack distributions
-against the reviewed policy in `.python-guard.jsonl`. The Demo ships no
-Python files. The policy records one interpreter call in the optional Stack
-verifier, which runs the Client’s independent actions, stream and history
-peers. The Client maintains those peer files and its own baseline.
+against the empty policy in `.python-guard.jsonl`. The Demo ships no
+Python files. The optional Stack verifier calls the Client’s Haskell
+runtime launcher for actions, stream and history. That launcher still
+runs the Client’s independent Python peers. The Client owns those files
+and their baseline.
 
 From a clean checkout with the pinned API and Client siblings present, set
 `BASE` to the full comparison commit and `OUT` to a fresh absolute output

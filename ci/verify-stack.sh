@@ -27,7 +27,7 @@ exe="$work/stack-bin/alpaca-market-data-demo"
 # including both GHC runtimes. Keep the upstream peer expectations pinned.
 cd "$work/stack-archives/alpaca-market-data-client"
 for peer in actions stream history; do
-  python3 "scripts/check-$peer-runtime.py" 2>&1 | tee "$work/peer-$peer.log"
+  runghc -Wall -Werror scripts/CheckRuntimes.hs "$peer" 2>&1 | tee "$work/peer-$peer.log"
 done
 cd "$work/stack-archives/alpaca-market-data-demo"
 for locale in C C.utf8; do

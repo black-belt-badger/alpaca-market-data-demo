@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: black-belt-badger/alpaca-market-data-client
-          ref: 6b2009e013fcd710ff7981549825d3d237bbfcbd
+          ref: 55bfb9a968b61df924c50be308c77c47fef1c70f
           path: alpaca-market-data-client
           persist-credentials: false
       - uses: haskell-actions/setup@0f8e8c99d88aeb3fbfd523f1ef2c6f762d10d64d
