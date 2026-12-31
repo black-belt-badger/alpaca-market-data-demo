@@ -8,7 +8,7 @@ The default command runs locally on synthetic data. It requires no Alpaca accoun
 Check out [alpaca-market-data-api](https://github.com/black-belt-badger/alpaca-market-data-api),
 [alpaca-market-data-client](https://github.com/black-belt-badger/alpaca-market-data-client) and
 [alpaca-market-data-demo](https://github.com/black-belt-badger/alpaca-market-data-demo) as sibling
-directories. The verified pair is API `3c4325f99696ae156269bcf967aefa6b943fe0bf` and Client `6b2009e013fcd710ff7981549825d3d237bbfcbd`. Existing callers should use the renamed executable and sibling directories shown below. From `alpaca-market-data-demo`, use GHC 9.10.3 and either command.
+directories. The verified pair is API `3c4325f99696ae156269bcf967aefa6b943fe0bf` and Client `55bfb9a968b61df924c50be308c77c47fef1c70f`. Existing callers should use the renamed executable and sibling directories shown below. From `alpaca-market-data-demo`, use GHC 9.10.3 and either command.
 
 ```sh
 cabal run exe:alpaca-market-data-demo
