@@ -1,6 +1,6 @@
 module Rehearsal (rehearse) where
 
-import Control.Exception (IOException, try)
+import Control.Exception (IOException, throwIO, try)
 import Control.Monad (forM, unless, when)
 import Data.List (isPrefixOf)
 import System.Exit (die)
@@ -13,8 +13,8 @@ import Rehearsal.Streams (streamScenarios)
 -- A prefix can select one route or a family from the complete offline matrix.
 rehearse :: Maybe String -> IO ()
 rehearse prefix = do
-  rest <- restScenarios
-  let cases = filter (maybe (const True) isPrefixOf prefix . fst) (rest ++ actionScenarios ++ streamScenarios)
+  rest <- if maybe True selectsRest prefix then loadRest else pure []
+  let cases = rest ++ selected (actionScenarios ++ streamScenarios)
   when (null cases) (die "No matching rehearsal scenarios.")
   results <- forM cases $ \(label, scenario) -> do
     result <- try scenario :: IO (Either IOException ())
@@ -25,3 +25,12 @@ rehearse prefix = do
   let noun = if length results == 1 then " scenario" else " scenarios"
   putStrLn ("Rehearsal: " ++ show (length results) ++ noun ++ ", " ++ show failures ++ " failed.")
   unless (failures == 0) (die "Offline rehearsal failed.")
+
+  where
+    selected = filter (maybe (const True) isPrefixOf prefix . fst)
+    selectsRest value = value `isPrefixOf` "REST GET " || "REST GET " `isPrefixOf` value
+    loadRest = do
+      result <- try restScenarios :: IO (Either IOException [(String, IO ())])
+      pure $ case result of
+        Right cases -> selected cases
+        Left problem -> [("REST fixture catalog", throwIO problem)]

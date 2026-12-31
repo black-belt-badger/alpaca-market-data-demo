@@ -3,12 +3,21 @@
 Follow two stock symbols from paginated history into a minute-bar stream.
 The default command runs locally on synthetic data. It requires no Alpaca account.
 
+## Install from Hackage
+
+Use GHC 9.10.3 and Cabal. After installation, run the demo from any directory.
+
+```sh
+cabal install alpaca-market-data-demo-0.1.0.1
+alpaca-market-data-demo
+```
+
 ## Run from a checkout
 
 Check out [alpaca-market-data-api](https://github.com/black-belt-badger/alpaca-market-data-api),
 [alpaca-market-data-client](https://github.com/black-belt-badger/alpaca-market-data-client) and
 [alpaca-market-data-demo](https://github.com/black-belt-badger/alpaca-market-data-demo) as sibling
-directories. The verified pair is API `3c4325f99696ae156269bcf967aefa6b943fe0bf` and Client `6b2009e013fcd710ff7981549825d3d237bbfcbd`. Existing callers should use the renamed executable and sibling directories shown below. From `alpaca-market-data-demo`, use GHC 9.10.3 and either command.
+directories. The verified pair is API `3c1efae72169b2e2447571ecb8dfd278afb20bda` and Client `dec8b83209eb71d3f567cf460ef20d764d767f36`. Existing callers should use the renamed executable and sibling directories shown below. From `alpaca-market-data-demo`, use GHC 9.10.3 and either command.
 
 ```sh
 cabal run exe:alpaca-market-data-demo
@@ -72,10 +81,10 @@ no account, credentials or network.
 
 The package test suite runs the complete replay. The full verification
 also builds the three distributions and exercises separate public Client
-consumers against isolated local peers. While the Demo is private, hosted
-CI checks metadata and packaged fixtures. See the [contributor guide](#packaged-guides)
-and [coverage record](#packaged-guides) for reproduction and the remaining
-release checks.
+consumers against isolated local peers. The public GitHub workflows check
+metadata and packaged fixtures and build all three source distributions.
+See the [contributor guide](#packaged-guides) for reproduction and the
+[coverage record](#packaged-guides) for the limits of the rehearsal.
 
 MIT licensed. Marek Dudek directed the project. OpenAI Codex wrote the initial implementation.
 

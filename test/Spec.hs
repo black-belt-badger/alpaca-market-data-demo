@@ -2,6 +2,7 @@ module Main (main) where
 
 import Data.List (isInfixOf, isPrefixOf, sort)
 import Paths_alpaca_market_data_demo (getDataFileName)
+import System.Environment (getEnvironment)
 import System.Exit (ExitCode (..))
 import System.Process (proc, readCreateProcessWithExitCode, CreateProcess (env))
 import Test.Hspec
@@ -47,6 +48,20 @@ main = hspec $ describe "alpaca-market-data-demo" $ do
       (ExitSuccess, "PASS WebSocket /v1beta1/indicative trades,quotes\nRehearsal: 1 scenario, 0 failed.\n", "")
     invoke ["--rehearse", "missing selection"] `shouldReturn`
       (ExitFailure 1, "", "No matching rehearsal scenarios.\n")
+  it "skips unrelated REST fixtures and reports them when they are selected" $ do
+    environment <- getEnvironment
+    helpPath <- getDataFileName "fixtures/basic-rest.txt"
+    let dataVariable = "alpaca_market_data_demo_datadir"
+        run args = readCreateProcessWithExitCode
+          (proc "alpaca-market-data-demo" args)
+            {env = Just ((dataVariable, helpPath) : filter ((/= dataVariable) . fst) environment)} ""
+    (status, out, err) <- run ["--rehearse", "WebSocket failures"]
+    (status, err) `shouldBe` (ExitSuccess, "")
+    out `shouldSatisfy` isInfixOf "Rehearsal: 1 scenario, 0 failed."
+    (failed, summary, errors) <- run ["--rehearse", "REST"]
+    failed `shouldBe` ExitFailure 1
+    summary `shouldBe` "Rehearsal: 1 scenario, 1 failed.\n"
+    errors `shouldSatisfy` isInfixOf "FAIL REST fixture catalog"
   it "explains live modes without sending any requests" $ do
     (status, out, _) <- invoke ["--help"]
     status `shouldBe` ExitSuccess
