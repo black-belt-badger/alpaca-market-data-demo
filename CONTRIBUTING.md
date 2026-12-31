@@ -134,6 +134,6 @@ directory.
 ```sh
 cabal sdist --ignore-project --output-directory "$OUT/cabal"
 stack --system-ghc --no-install-ghc --lock-file=error-on-write sdist . --tar-dir "$OUT/stack"
-archive=alpaca-market-data-demo-0.1.0.0.tar.gz
+archive=alpaca-market-data-demo-0.1.0.1.tar.gz
 bash ci/check-python.sh "$BASE" "$OUT/cabal/$archive" "$OUT/stack/$archive"
 ```

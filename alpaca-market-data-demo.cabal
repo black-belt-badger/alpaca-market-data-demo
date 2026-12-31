@@ -5,7 +5,7 @@ cabal-version: 3.0
 -- see: https://github.com/sol/hpack
 
 name:           alpaca-market-data-demo
-version:        0.1.0.0
+version:        0.1.0.1
 synopsis:       Replay and inspect historical and streaming Alpaca bars
 description:    A terminal walkthrough of historical pagination, WebSocket acknowledgements
                 and reconnects. Includes synthetic stock bars and opt-in read-only examples
@@ -88,8 +88,8 @@ executable alpaca-market-data-demo
   ghc-options: -Wall -Wcompat -threaded
   build-depends:
       aeson ==2.2.*
-    , alpaca-market-data-api ==0.1.0.*
-    , alpaca-market-data-client ==0.1.0.*
+    , alpaca-market-data-api ==0.1.0.1
+    , alpaca-market-data-client ==0.1.0.1
     , base ==4.20.*
     , bytestring ==0.12.*
     , containers ==0.7.*
