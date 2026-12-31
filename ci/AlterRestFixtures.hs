@@ -2,13 +2,13 @@
 
 module Main (main) where
 
-import Data.Aeson (Object, Value(..), eitherDecodeStrict', encode, withArray, withObject, withScientific, (.:))
+import Data.Aeson (Object, Value(..), eitherDecodeStrict', encode, toJSON, withArray, withObject, withScientific, (.:))
 import Data.Aeson.Key (Key)
 import qualified Data.Aeson.KeyMap as Keys
 import Data.Aeson.Types (Parser, parseEither)
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as Lazy
-import qualified Data.Vector as Vector
+import Data.Foldable (toList)
 import System.Environment (getArgs)
 import System.Exit (die)
 
@@ -28,17 +28,17 @@ mutateFixtures = withObject "REST fixtures" $ \rows -> do
   bars <- updateObject "CryptoLatestBars" copyFirstReply stock
   Object <$> updateObject "CryptoLatestQuotes" copyFirstReply bars
   where
-    changeStock replies = case replies Vector.!? 0 of
-      Nothing -> fail "StockLatestBarSingle requires a first reply"
-      Just first -> do
+    changeStock replies = case toList replies of
+      [] -> fail "StockLatestBarSingle requires a first reply"
+      first : remaining -> do
         changed <- withObject "stock reply" (updateObject "bar" (update "v" increment)) first
-        pure (Array (replies Vector.// [(0, Object changed)]))
+        pure (toJSON (Object changed : remaining))
     increment = withScientific "stock volume" (pure . Number . (+ 1))
     copyFirstReply row = do
-      replies <- row .: "replies"
-      case replies Vector.!? 0 of
-        Nothing -> fail "Crypto fixture requires a first reply"
-        Just first -> pure (Keys.insert "empty" first row)
+      replies <- row .: "replies" :: Parser [Value]
+      case replies of
+        [] -> fail "Crypto fixture requires a first reply"
+        first : _ -> pure (Keys.insert "empty" first row)
 
 update :: Key -> (Value -> Parser Value) -> Object -> Parser Object
 update key change row = do
