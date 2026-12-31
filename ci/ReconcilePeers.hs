@@ -155,7 +155,7 @@ restExpectations cases variants = do
   where
     eventFull = "[(True,False),(False,True)]"
     corporate = ["threaded", "Event/CorporateActions", "ids", "Right " <> eventFull]
-    cryptoRows = [["threaded", "Basic/" <> operation, location, "Right " <> result]
+    cryptoRows = [["threaded", "Basic/" <> operation, location, result]
                  | (operation,result) <- cryptoResults, location <- ["us-1","eu-1","us-2","bs-1"]]
     fixtureRows (name,(paged,replies)) =
       [ ["default",operation,"filled","Right " <> filled]
