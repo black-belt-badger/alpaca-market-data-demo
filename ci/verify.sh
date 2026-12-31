@@ -159,18 +159,11 @@ for locale in C C.utf8; do
   control="$work/invalid-matrix-$locale"
   mkdir "$control"
   cp -R "$work/alpaca-market-data-demo/fixtures" "$control/"
-  LC_ALL="$locale" PYTHONUTF8=0 PYTHONCOERCECLOCALE=0 python3 - "$control/fixtures/rest.json" <<'PYTHON'
-import json
-from pathlib import Path
-import sys
-
-file = Path(sys.argv[1])
-rows = json.loads(file.read_text(encoding="utf-8"))
-rows["StockLatestBarSingle"]["replies"][0]["bar"]["v"] += 1
-for operation in ("CryptoLatestBars", "CryptoLatestQuotes"):
-    rows[operation]["empty"] = rows[operation]["replies"][0]
-file.write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
-PYTHON
+  (
+    cd "$work"
+    LC_ALL="$locale" cabal exec "${cabal_flags[@]}" -- runghc -Wall -Werror \
+      alpaca-market-data-demo/ci/AlterRestFixtures.hs "$control/fixtures/rest.json"
+  )
   for install in bin stack-bin; do
     candidate="$work/$install/alpaca-market-data-demo"
     if [[ $install == stack-bin && ${VERIFY_STACK:-0} != 1 ]]; then
