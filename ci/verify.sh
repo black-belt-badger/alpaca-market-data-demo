@@ -94,7 +94,7 @@ diff -r "$source_fixtures" alpaca-market-data-demo/fixtures
   diff -u <(awk '{print $2}' ci/fixture-sha256sums) <(find fixtures -type f | LC_ALL=C sort)
   sha256sum --strict -c ci/fixture-sha256sums
 )
-python3 alpaca-market-data-demo/ci/check-guide-links.py alpaca-market-data-demo
+runghc -Wall -Werror alpaca-market-data-demo/ci/CheckGuideLinks.hs alpaca-market-data-demo
 echo "packages: ${packages[*]}" > cabal.project
 cabal_flags=()
 if [[ ${CABAL_OFFLINE:-0} == 1 ]]; then

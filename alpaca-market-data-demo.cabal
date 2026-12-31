@@ -34,7 +34,7 @@ extra-source-files:
     ci/verify-stack.sh
     ci/reconcile-peers.py
     ci/rest-peer-variants.tsv
-    ci/check-guide-links.py
+    ci/CheckGuideLinks.hs
     .github/workflows/ci.yml
 extra-doc-files:
     README.md
