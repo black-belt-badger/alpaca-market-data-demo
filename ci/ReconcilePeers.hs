@@ -10,13 +10,14 @@ import qualified Data.Aeson.KeyMap as Keys
 import Data.Aeson.Types (Parser, parseEither)
 import qualified Data.Aeson.Key as Key
 import qualified Data.ByteString as B
-import Data.Char (isSpace, isPrint, ord)
+import Data.Char (isAscii, isSpace, isPrint, ord)
 import qualified Data.Map.Strict as Map
 import qualified Data.Set as Set
 import Data.Text (Text)
 import qualified Data.Text as T
 import qualified Data.Text.Encoding as T
 import qualified Data.Text.IO as T
+import GHC.IO.Encoding (getLocaleEncoding)
 import Numeric (showHex)
 import System.Environment (getArgs)
 import System.Exit (die)
@@ -40,7 +41,13 @@ require :: Bool -> Text -> Check
 require condition message = unless condition (Left message)
 
 checked :: Either Text a -> IO a
-checked = either (die . T.unpack) pure
+checked (Right value) = pure value
+checked (Left message) = do
+  encoding <- getLocaleEncoding
+  let diagnostic = if show encoding == "ASCII"
+        then T.concatMap (\c -> if isAscii c then T.singleton c else escapeCodePoint c) message
+        else message
+  die (T.unpack diagnostic)
 
 readUtf8 :: FilePath -> IO Text
 readUtf8 path = do
@@ -77,12 +84,15 @@ quote value = T.singleton delimiter <> T.concatMap escape value <> T.singleton d
       | c == '\n' = "\\n"
       | c == '\r' = "\\r"
       | isPrint c = T.singleton c
-      | otherwise = prefix <> T.justifyRight width '0' (T.pack (showHex (ord c) ""))
-      where
-        (prefix,width)
-          | ord c < 256 = ("\\x",2)
-          | ord c < 65536 = ("\\u",4)
-          | otherwise = ("\\U",8)
+      | otherwise = escapeCodePoint c
+
+escapeCodePoint :: Char -> Text
+escapeCodePoint c = prefix <> T.justifyRight width '0' (T.pack (showHex (ord c) ""))
+  where
+    (prefix,width)
+      | ord c < 256 = ("\\x",2)
+      | ord c < 65536 = ("\\u",4)
+      | otherwise = ("\\U",8)
 
 tuple :: Record -> Text
 tuple fields = "(" <> T.intercalate ", " (map quote fields)
