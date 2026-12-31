@@ -29,7 +29,8 @@ cd "$work/stack-archives/alpaca-market-data-client"
 for peer in actions stream history; do
   python3 "scripts/check-$peer-runtime.py" 2>&1 | tee "$work/peer-$peer.log"
 done
+cd "$work/stack-archives/alpaca-market-data-demo"
 for locale in C C.utf8; do
-  LC_ALL="$locale" PYTHONUTF8=0 PYTHONCOERCECLOCALE=0 \
-    python3 "$work/alpaca-market-data-demo/ci/reconcile-peers.py" "$work" | tee "$work/peer-inventory-$locale.log"
+  LC_ALL="$locale" stack "${stack_flags[@]}" exec -- runghc -package=aeson -Wall -Werror \
+    ci/ReconcilePeers.hs ci/rest-peer-variants.tsv "$work" | tee "$work/peer-inventory-$locale.log"
 done

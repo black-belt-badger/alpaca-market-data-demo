@@ -3,7 +3,7 @@
 # Columns (tab-separated): runtime, operation(s), case(s), exact result.
 # Each operation runs every listed case. 'both' expands to default and threaded.
 # A repeated case denotes distinct scenarios with the same reported label and result.
-# The fixture-derived baseline and alternate crypto locations are in reconcile-peers.py.
+# The fixture-derived baseline and alternate crypto locations are in ReconcilePeers.hs.
 both	crypto	close-last-field,close-list,close-lower,close-repeated,close-title,delimited-1.0,delimited-1.1,keep-alive,pages,persistent-chunked,persistent-chunked-tabs	Right 2
 both	crypto	combined-limit	Left HistoryBodyTooLarge
 both	crypto	chunk-trailers,delimited-close-1.0,delimited-close-1.1,equal-lengths,split	Right 1
