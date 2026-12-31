@@ -120,7 +120,12 @@ grep -Fxq 'Stream complete.' "$work/offline.log"
 cat "$work/offline.log"
 
 env -i "$exe" --rehearse > "$work/rehearsal.log"
-python3 "$work/alpaca-market-data-demo/ci/reconcile-peers.py" "$work" --installed-rest-only
+(
+  cd "$work"
+  cabal exec "${cabal_flags[@]}" -- runghc -Wall -Werror \
+    alpaca-market-data-demo/ci/ReconcilePeers.hs alpaca-market-data-demo/ci/rest-peer-variants.tsv \
+    "$work" --installed-rest-only
+)
 grep -Fxq 'Rehearsal: 64 scenarios, 0 failed.' "$work/rehearsal.log"
 env -i "$exe" --rehearse 'SSE GET' > "$work/sse.log"
 grep -Fxq 'Rehearsal: 1 scenario, 0 failed.' "$work/sse.log"
