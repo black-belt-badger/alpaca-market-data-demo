@@ -59,5 +59,7 @@ jobs:
           stack --system-ghc --no-install-ghc --lock-file=error-on-write sdist . --tar-dir "$RUNNER_TEMP/stack-sdist"
           archive=alpaca-market-data-demo-0.1.0.0.tar.gz
           bash ci/check-python.sh "$GUARD_BASE" "$RUNNER_TEMP/cabal-sdist/$archive" "$RUNNER_TEMP/stack-sdist/$archive"
+      - run: cabal update
+        working-directory: alpaca-market-data-demo
       - run: bash ci/verify.sh
         working-directory: alpaca-market-data-demo
