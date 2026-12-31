@@ -22,6 +22,10 @@ build-type:     Simple
 tested-with:
     GHC == 9.10.3
 extra-source-files:
+    .python-guard.jsonl
+    stack-python-guard.yaml
+    stack-python-guard.yaml.lock
+    ci/check-python.sh
     package.yaml
     cabal.project
     stack.yaml

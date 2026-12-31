@@ -28,6 +28,7 @@ jobs:
         with:
           path: alpaca-market-data-demo
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: black-belt-badger/alpaca-market-data-api
@@ -44,5 +45,21 @@ jobs:
         with:
           ghc-version: '9.10.3'
           cabal-version: '3.16.1.0'
+          stack-version: '3.11.1'
+          enable-stack: true
+      - name: Check Python against the target policy in Git, Cabal and Stack
+        working-directory: alpaca-market-data-demo
+        env:
+          GUARD_BASE: ${{ github.event.pull_request.base.sha || (github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before) || '' }}
+        run: |
+          if [[ -z "$GUARD_BASE" ]]; then
+            GUARD_BASE=$(git rev-parse --verify refs/remotes/origin/main)
+          fi
+          cabal sdist --ignore-project --output-directory "$RUNNER_TEMP/cabal-sdist"
+          stack --system-ghc --no-install-ghc --lock-file=error-on-write sdist . --tar-dir "$RUNNER_TEMP/stack-sdist"
+          archive=alpaca-market-data-demo-0.1.0.0.tar.gz
+          bash ci/check-python.sh "$GUARD_BASE" "$RUNNER_TEMP/cabal-sdist/$archive" "$RUNNER_TEMP/stack-sdist/$archive"
+      - run: cabal update
+        working-directory: alpaca-market-data-demo
       - run: bash ci/verify.sh
         working-directory: alpaca-market-data-demo

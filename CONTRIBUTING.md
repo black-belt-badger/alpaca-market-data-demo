@@ -117,3 +117,22 @@ and `cabal test all --enable-tests` for quick checks. Stack users can run
 locked LTS 24.67 snapshot. Make edits in your Git checkout. After changing
 `package.yaml`, run `hpack --force` there and review the generated Cabal
 diff. Commit intended changes before repeating the Git export.
+
+### Python guard
+
+CI checks the Git index and freshly built Cabal and Stack distributions
+against the reviewed policy in `.python-guard.jsonl`. The Demo ships no
+Python files. The policy records one interpreter call in the optional Stack
+verifier, which runs the Client’s independent actions, stream and history
+peers. The Client maintains those peer files and its own baseline.
+
+From a clean checkout with the pinned API and Client siblings present, set
+`BASE` to the full comparison commit and `OUT` to a fresh absolute output
+directory.
+
+```sh
+cabal sdist --ignore-project --output-directory "$OUT/cabal"
+stack --system-ghc --no-install-ghc --lock-file=error-on-write sdist . --tar-dir "$OUT/stack"
+archive=alpaca-market-data-demo-0.1.0.0.tar.gz
+bash ci/check-python.sh "$BASE" "$OUT/cabal/$archive" "$OUT/stack/$archive"
+```
