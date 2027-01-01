@@ -60,7 +60,7 @@ Stream complete.
 ```
 
 Keep the chart marked stale when the second confirmation arrives.
-Reconcile the affected interval against history before treating it as
+Reconcile the interval against history from the same feed before treating it as
 complete. The Demo does not fetch the missing minute.
 The [Side Gig walkthrough](https://side-gig.tech/alpaca-market-data-for-haskell/#what-can-you-build)
 shows the callback that keeps the gap visible.
