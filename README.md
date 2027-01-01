@@ -21,7 +21,7 @@ alpaca-market-data-demo
 Check out [alpaca-market-data-api](https://github.com/black-belt-badger/alpaca-market-data-api),
 [alpaca-market-data-client](https://github.com/black-belt-badger/alpaca-market-data-client) and
 [alpaca-market-data-demo](https://github.com/black-belt-badger/alpaca-market-data-demo) as sibling
-directories. The verified pair is API `43190adba5bc15c2a67a72dd777e4bb7f8005c71` and Client `e5badeca44b607714fe198848aeaf7974501541f`. Existing callers should use the renamed executable and sibling directories shown below. From `alpaca-market-data-demo`, use GHC 9.10.3 and either command.
+directories. The verified pair is API `43190adba5bc15c2a67a72dd777e4bb7f8005c71` and Client `c9ef86bf9205814f7138b2461470450929a162ce`. Existing callers should use the renamed executable and sibling directories shown below. From `alpaca-market-data-demo`, use GHC 9.10.3 and either command.
 
 ```sh
 cabal run exe:alpaca-market-data-demo
