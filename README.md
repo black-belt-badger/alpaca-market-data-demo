@@ -5,7 +5,11 @@ The default command runs locally on synthetic data. It requires no Alpaca accoun
 
 ## Install from Hackage
 
-Use GHC 9.10.3 and Cabal. After installation, run the demo from any directory.
+Use GHC 9.10.3 and Cabal. On a fresh setup, run `cabal update` first and
+put Cabal’s executable directory on your `PATH`. The [published Demo](https://hackage.haskell.org/package/alpaca-market-data-demo-0.1.0.1)
+uses the [API](https://hackage.haskell.org/package/alpaca-market-data-api-0.1.0.1)
+and [Client](https://hackage.haskell.org/package/alpaca-market-data-client-0.1.0.1).
+After installation, run the offline example from any directory.
 
 ```sh
 cabal install alpaca-market-data-demo-0.1.0.1
@@ -38,7 +42,30 @@ packaged fixtures through Cabal, independent of the working directory.
    acknowledgement. AAPL resumes at 15:04 UTC. The missing minute is visible
    because restoring a subscription does not repair historical data.
 
-The [15:03 replay on Side Gig](https://side-gig.tech/alpaca-market-data-for-haskell/#what-can-you-build) follows the AAPL bars before and after reconnect and shows why the 15:03 close is still unknown.
+### What was the AAPL close at 15:03 UTC?
+
+The replay leaves it unknown. Here is the stream portion of the
+installed 0.1.0.1 Demo’s synthetic output. The last two columns are
+close and volume.
+
+```text
+IEX replay | AAPL and MSFT
+Subscription confirmed.
+Stream       AAPL      2025-01-02 15:02:00 UTC      242.5          670.0
+Stream       MSFT      2025-01-02 15:02:00 UTC     421.25          509.0
+Connection lost. Possible gap in bar history.
+Subscription confirmed.
+Stream       AAPL      2025-01-02 15:04:00 UTC     243.25          732.0
+Stream complete.
+```
+
+Keep the chart marked stale when the second confirmation arrives.
+Reconcile the interval against history from the same feed before treating it as
+complete. The Demo does not fetch the missing minute.
+The [Side Gig walkthrough](https://side-gig.tech/alpaca-market-data-for-haskell/#what-can-you-build)
+shows the callback that keeps the gap visible.
+
+### How the packages work together
 
 The [application](#packaged-consumer-examples) uses the public libraries throughout.
 `alpaca-market-data-api` describes requests, interprets response bytes and tracks
@@ -47,6 +74,12 @@ reconnects. The demo chooses symbols, formats results and decides when to stop.
 Each line of a session fixture is one synthetic WebSocket frame.
 
 ## Optional read-only network runs
+
+The [release checks](https://github.com/black-belt-badger/alpaca-market-data-api/pull/15)
+sampled BTC/USD and IEX history, a FAKEPACA test bar, a BTC/USD quote
+and corporate actions. The three Demo commands below cover only part
+of that sample. Offline scenarios do not establish live access to
+consolidated real-time stocks or OPRA options.
 
 | Command after installation | Data | Credentials |
 | --- | --- | --- |
