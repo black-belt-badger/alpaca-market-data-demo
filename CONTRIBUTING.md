@@ -35,11 +35,14 @@ The full rehearsal needs Git repositories with the revisions listed in
 3.11.1 with the dependencies in `stack.yaml.lock`. Use a Stack root
 prepared for the same GHC executable. Python 3, OpenSSL, a C compiler,
 `ip` and Linux user/network namespaces are required for the local peer checks.
+The corporate-actions supervisor also requires Linux pidfds.
 The verifier requires a new output directory and a temporary directory
 (`TMPDIR`, defaulting to `/tmp`) outside the checkout.
 
 With the Demo checkout on the commit under review and its two sibling Git
-repositories available locally, run the full disconnected check.
+repositories available locally, prepare the Client's pinned supervisor
+dependency before entering the disconnected check. Use the same Stack cache
+and GHC for both commands.
 
 ```bash
 set -euo pipefail
@@ -47,6 +50,7 @@ export CABAL_OFFLINE=1 VERIFY_HPACK=1 VERIFY_STACK=1
 # Set STACK_ROOT to the prepared cache and put the matching GHC on PATH.
 # Optionally set LIBRARY_REPOS to the directory containing the sibling repositories.
 work=$(mktemp -d "$HOME/market-data-review.XXXXXXXX")
+bash ci/prepare-runtime-tools.sh
 bash ci/loopback-only.sh bash ci/verify.sh "$work/receipt" 2>&1 | tee "$work/verify.log"
 (cd "$work/receipt" && sha256sum -c SHA256SUMS)
 ```
