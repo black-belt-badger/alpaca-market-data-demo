@@ -40,3 +40,10 @@ before building and running the installed executable.
 [events]: https://hackage.haskell.org/package/alpaca-market-data-client-0.1.0.0/src/scripts/event_cases.py
 [sse]: https://hackage.haskell.org/package/alpaca-market-data-client-0.1.0.0/src/scripts/check-actions-runtime.py
 [ws]: https://hackage.haskell.org/package/alpaca-market-data-client-0.1.0.0/src/scripts/check-stream-runtime.py
+
+## Dividend checkpoint
+
+[DividendCheckpoint.hs](ci/DividendCheckpoint.hs) constructs two synthetic
+cash-dividend emissions for the fictional KITE example. The two event IDs,
+action ID, dates, identifier and rates are local test inputs. Neither the
+event sequence nor the checkpoint contains provider data.

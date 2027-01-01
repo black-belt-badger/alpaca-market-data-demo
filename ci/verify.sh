@@ -104,6 +104,7 @@ if [[ -n ${CABAL_INDEX_STATE:-} ]]; then
   cabal_flags+=(--index-state="$CABAL_INDEX_STATE")
 fi
 cabal test all --enable-tests --ghc-options=-Werror --test-show-details=direct "${cabal_flags[@]}"
+bash alpaca-market-data-demo/ci/check-dividend.sh "${cabal_flags[@]}"
 cabal install exe:alpaca-market-data-demo --installdir="$work/bin" --install-method=copy "${cabal_flags[@]}"
 
 exe="$work/bin/alpaca-market-data-demo"

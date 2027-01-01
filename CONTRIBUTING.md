@@ -154,3 +154,41 @@ stack --system-ghc --no-install-ghc --lock-file=error-on-write sdist . --tar-dir
 archive=alpaca-market-data-demo-0.1.0.1.tar.gz
 bash ci/check-python.sh "$BASE" "$OUT/cabal/$archive" "$OUT/stack/$archive"
 ```
+
+## Replay the released consumer
+
+Use Linux with a prepared Cabal cache and the compiler above. Stage three
+trusted source archives in one directory. Keep the published
+[Demo 0.1.0.1](https://hackage.haskell.org/package/alpaca-market-data-demo-0.1.0.1)
+tarball unchanged. The script checks its SHA-256 against the release hash.
+Supply API and Client source distributions named
+`alpaca-market-data-{api,client}-0.1.0.1.tar.gz`. Record their Git revisions
+and check their hashes independently before running. The check is for this
+version pair and its existing dependency bounds.
+
+Run once with the released libraries and once with the candidate libraries.
+Each output directory must be new and outside the checkout.
+
+```bash
+bash ci/loopback-only.sh bash ci/check-release.sh "$released" "$work/released"
+bash ci/loopback-only.sh bash ci/check-release.sh "$candidate" "$work/candidate"
+for log in default.log offline.log rehearsal.log invalid.log invalid.err; do
+  cmp "$work/released/$log" "$work/candidate/$log"
+done
+```
+
+Each install must finish two pages, report the gap before 15:04 UTC without
+inventing a 15:03 bar, and pass all 64 synthetic scenarios. Changing one
+volume to text must fail the whole history with `MalformedHistoryPage`.
+The original data must restore the output. Check each receipt's
+`SHA256SUMS` and `dist-newstyle/cache/plan.json` for the expected inputs.
+
+The [dividend consumer](ci/DividendCheckpoint.hs) also runs in the standard
+three-archive check. It uses separate processes and public imports. A single
+writer stores a synthetic rate and emission ID together, syncs the file,
+renames it on the same filesystem and syncs the directory. The first run
+fails the callback for the revision. The next reloads the committed rate
+and ID, skips the overlap and applies the revision. A third receives no
+fresh events. A separate truncated-record control must fail before replay.
+This exercises process restarts with a local filesystem. It covers neither
+power loss nor coordination with external effects or concurrent writers.

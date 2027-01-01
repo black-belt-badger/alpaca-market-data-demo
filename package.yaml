@@ -18,7 +18,7 @@ verbatim:
   cabal-version: 3.0
 ghc-options: [-Wall, -Wcompat]
 extra-doc-files: [README.md, AGENTS.md, CHANGELOG.md, REHEARSAL.md, FIXTURE-PROVENANCE.md, CONTRIBUTING.md, .agents/workflow-v1.md, .agents/reviewer-brief.md]
-extra-source-files: [.python-guard.jsonl, stack-python-guard.yaml, stack-python-guard.yaml.lock, ci/check-python.sh, package.yaml, cabal.project, stack.yaml, stack.yaml.lock, ci/verify.sh, ci/test-build-paths.sh, ci/library-revisions, ci/fixture-sha256sums, ci/loopback-only.sh, ci/verify-stack.sh, ci/ReconcilePeers.hs, ci/rest-peer-variants.tsv, ci/CheckGuideLinks.hs, ci/AlterRestFixtures.hs, .github/workflows/ci.yml]
+extra-source-files: [.python-guard.jsonl, stack-python-guard.yaml, stack-python-guard.yaml.lock, ci/check-python.sh, package.yaml, cabal.project, stack.yaml, stack.yaml.lock, ci/verify.sh, ci/DividendCheckpoint.hs, ci/check-dividend.sh, ci/check-release.sh, ci/test-build-paths.sh, ci/library-revisions, ci/fixture-sha256sums, ci/loopback-only.sh, ci/verify-stack.sh, ci/ReconcilePeers.hs, ci/rest-peer-variants.tsv, ci/CheckGuideLinks.hs, ci/AlterRestFixtures.hs, .github/workflows/ci.yml]
 data-files: [fixtures/*.json, fixtures/*.jsonl, fixtures/*.txt, fixtures/*.hex, fixtures/*.sse]
 dependencies: [base >= 4.20 && < 4.21]
 executables:
