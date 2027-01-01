@@ -192,3 +192,91 @@ and ID, skips the overlap and applies the revision. A third receives no
 fresh events. A separate truncated-record control must fail before replay.
 This exercises process restarts with a local filesystem. It covers neither
 power loss nor coordination with external effects or concurrent writers.
+
+## Basic release check on 1 January 2027
+
+Keep Hackage 0.1.0.1 as the recommended release. The documentation and
+verification changes are useful, but the checks below found no runtime fix
+or new compiler support that calls for an immediate patch. Include the
+updated guides in the next release. Recheck bounds and run the suites on
+each target before expanding the support claim.
+
+These are the three Git revisions tested together. They still use version
+0.1.0.1. Their source archives differ from Hackage and the library revisions
+differ from the [standard Demo CI pins](ci/library-revisions).
+
+| Package | Tested revision | Cabal source archive SHA-256 |
+| --- | --- | --- |
+| [API](https://github.com/black-belt-badger/alpaca-market-data-api/commit/412e951d531d4a1aaf27da200e648c088130d615) | `412e951d531d4a1aaf27da200e648c088130d615` | `7d610b2359598c07140cad88da254dbed8314f2244b2170444f608a6d85d8663` |
+| [Client](https://github.com/black-belt-badger/alpaca-market-data-client/commit/037ccf78b1f84e7c4219436a84980d7a96885f5b) | `037ccf78b1f84e7c4219436a84980d7a96885f5b` | `fe7f4fe4aae3f47a7fade9a227200ce13331b8fee40c3560fe7cd44fb28d55bc` |
+| [Demo](https://github.com/black-belt-badger/alpaca-market-data-demo/commit/bc1278a0482059ee03d7e6963e5505aba30ddfd6) | `bc1278a0482059ee03d7e6963e5505aba30ddfd6` | `1ea2dda55d1b1d31226e2ddaf92669bc30454cefc838308618bb21a463867fd0` |
+
+### Compiler results
+
+The targets match [Ollama](https://github.com/black-belt-badger/ollama-api/blob/4ec372b216814fc8031da664f42c991627bbb2e2/ollama-api.cabal)
+and [SEC EDGAR](https://github.com/black-belt-badger/sec-edgar-api/blob/aa022d6cff73a2250be80a6c1919c3dc5517331f/sec-edgar-api.cabal).
+GHC 9.12.5 is the compiler in [LTS 25.3](https://www.stackage.org/lts-25.3).
+The check used that compiler with Cabal, without the LTS package set.
+
+| GHC | Bundled base | API | Client | Demo |
+| --- | --- | --- | --- | --- |
+| 9.2.8 | 4.16.4.0 | Bound | Bound | Bound |
+| 9.4.8 | 4.17.2.1 | Bound | Bound | Bound |
+| 9.6.7 | 4.18.3.0 | Bound | Bound | Bound |
+| 9.8.4 | 4.19.2.0 | Bound | Bound | Bound |
+| 9.10.3 | 4.20.2.0 | 276 passed | 124 passed | 7 passed |
+| 9.12.4 | 4.21.2.0 | Bound | Bound | Bound |
+| 9.12.5 | 4.21.3.0 | Bound | Bound | Bound |
+
+“Bound” means Cabal rejected the package’s own `base >= 4.20 && < 4.21`
+requirement before compilation. Changing that constraint alone may expose
+other incompatibilities.
+
+For each unpacked archive, give Cabal 3.16.1.0 a separate project with
+only that local package. Use a prepared cache and a fresh build directory
+per compiler and package. With `bin` pointing to the compiler’s bin
+directory, run the following from the directory containing the project.
+The local constraint selects a cached TLS dependency without changing
+package bounds.
+
+```bash
+"$bin/ghc" --numeric-version
+"$bin/ghc-pkg" field base version --simple-output
+cabal build --offline --dry-run --project-file="$project" --builddir="$build" \
+  -w "$bin/ghc" --with-hc-pkg="$bin/ghc-pkg" --constraint='tls == 2.7.3' "$package"
+```
+
+The passing counts come from a separate GHC 9.10.3 build of all three
+unpacked archives in one project with the same TLS constraint.
+Run `cabal test all --offline --enable-tests --ghc-options=-Werror`.
+Check that the plan points to the local sources for all three packages.
+
+From that project, install with
+`cabal install --offline --constraint='tls == 2.7.3' exe:alpaca-market-data-demo --installdir="$out" --install-method=copy`
+using a new absolute directory. Run the installed executable from an
+empty directory with an empty environment. The default and `--offline`
+transcripts matched and `--rehearse` passed all 64 synthetic scenarios.
+The cache was prepared in advance. This checks a fresh executable install
+from local sources. It does not test downloading from Hackage.
+
+For Haddock, unpack the same three archives as sibling directories named
+after the packages without version suffixes. From the Demo directory,
+run the following with the locked Stack cache.
+
+```bash
+stack --system-ghc --no-install-ghc --lock-file=error-on-write \
+  haddock alpaca-market-data-api alpaca-market-data-client --no-haddock-deps
+```
+
+Both libraries produced Haddock and Hoogle output. The 26 exposed modules
+reported full Haddock coverage. Dependency links can remain unresolved.
+Cabal could not build dependency documentation from the offline cache.
+
+### Provider evidence
+
+This check was offline. The [dated Basic observations](https://github.com/black-belt-badger/alpaca-market-data-api/blob/412e951d531d4a1aaf27da200e648c088130d615/docs/BASIC-ACCESS.md#baseline-availability-checks)
+record sampled HTTP 200 responses on 49 REST paths and a corporate
+actions SSE handshake on 27 December 2026. On 29 December the 0.1.0.0
+Demo returned four historical bars over two pages for each of BTC/USD
+and Basic IEX. Those samples establish neither current permissions nor
+delivery on restricted feeds.
