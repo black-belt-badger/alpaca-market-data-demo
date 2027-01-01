@@ -31,6 +31,9 @@ extra-source-files:
     stack.yaml
     stack.yaml.lock
     ci/verify.sh
+    ci/DividendCheckpoint.hs
+    ci/check-dividend.sh
+    ci/check-release.sh
     ci/test-build-paths.sh
     ci/library-revisions
     ci/fixture-sha256sums
