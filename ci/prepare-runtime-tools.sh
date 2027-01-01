@@ -14,7 +14,7 @@ trap 'rm -rf -- "$scratch"' EXIT
 for file in "$config" "$config.lock"; do
   git -C "$client" show "$revision:$file" > "$scratch/$file"
 done
-printf 'Preparing the actions supervisor from Client %s\n' "$revision"
+printf 'Preparing the peer supervisor from Client %s\n' "$revision"
 cd "$scratch"
 stack --stack-yaml "$config" --system-ghc --no-install-ghc \
   --lock-file error-on-write build --no-copy-bins interactive-process
