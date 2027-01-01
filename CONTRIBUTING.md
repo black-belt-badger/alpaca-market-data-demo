@@ -5,6 +5,23 @@ for approval and delegation. Read the [working agreement](.agents/workflow-v1.md
 [reviewer brief](.agents/reviewer-brief.md). The bars example runs from the installed executable without an account
 or a source tree. Check both a successful replay and a bad second page.
 
+## Haskell conventions
+
+Use two spaces, explicit module export lists and explicit top-level type
+signatures. Keep types on record fields. Document entry points, constructors,
+fields and non-obvious instances in their defining modules. Explain decisions
+such as which callback advances a checkpoint or stops a stream.
+
+Use the public API for pure contracts and the Client for transport. Keep
+terminal formatting and exit codes here. Validate fixture input and command
+arguments. Check typed failures before rendering them. Never print credentials
+or page tokens. Show units, UTC timestamps, limits and feed assumptions in
+examples. Distinguish synthetic replay from provider access.
+
+Run the locked Stack test with `-Wmissing-signatures -Werror` and forced Hpack.
+Check the installed commands below. This package exposes an executable only.
+The API and Client repositories check their library exports and Haddock.
+
 ## Rebuild from Git
 
 Use Bash on Linux with Git, GNU tar, coreutils, diffutils, sed, grep,

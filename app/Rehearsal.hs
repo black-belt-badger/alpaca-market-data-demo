@@ -10,7 +10,9 @@ import Rehearsal.Actions (actionScenarios)
 import Rehearsal.Rest (restScenarios)
 import Rehearsal.Streams (streamScenarios)
 
--- A prefix can select one route or a family from the complete offline matrix.
+-- | Run all packaged scenarios or select names by a case-sensitive prefix.
+-- A missing match fails. Report each scenario's IO failure and continue
+-- with the remaining matches before returning a failing exit status.
 rehearse :: Maybe String -> IO ()
 rehearse prefix = do
   rest <- if maybe True selectsRest prefix then loadRest else pure []

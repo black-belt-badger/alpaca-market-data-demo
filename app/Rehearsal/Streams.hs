@@ -23,6 +23,8 @@ import Data.Time (UTCTime)
 
 import Paths_alpaca_market_data_demo (getDataFileName)
 
+-- | Feed, route, symbol, channels, recording stem and expected payload labels
+-- in callback order. Several routes deliberately share a synthetic recording.
 data FeedCase = FeedCase StreamFeed Text Text [StreamChannel] FilePath [String]
 
 stock :: StreamFeed -> Text -> FeedCase
@@ -49,6 +51,8 @@ production =
       ["kalshi-trade", "kalshi-quote", "unsolicited"]
   ]
 
+-- | Verify the Basic inventory, replay each route and check failure and stop
+-- behavior. A matching recording says nothing about account entitlements.
 streamScenarios :: [(String, IO ())]
 streamScenarios =
   ("WebSocket Basic feed inventory", unless

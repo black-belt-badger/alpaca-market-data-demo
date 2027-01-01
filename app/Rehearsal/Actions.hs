@@ -16,6 +16,10 @@ import Data.Time (UTCTime (..), fromGregorian)
 
 import Paths_alpaca_market_data_demo (getDataFileName)
 
+-- | Replay corporate action SSE records, checkpoint recovery and failures.
+-- Only a successful callback for a fresh @ActionReceived@ advances the
+-- in-memory checkpoint. Open and gap notices leave it unchanged. No ID is
+-- persisted to disk by this example.
 actionScenarios :: [(String, IO ())]
 actionScenarios =
   [ ("SSE GET /v1beta1/events/corporate-actions " ++

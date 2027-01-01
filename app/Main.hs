@@ -1,6 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
 
--- A downstream application. Both the synthetic and network paths use the
+-- | A downstream application. Both the synthetic and network paths use the
 -- public client, with the same page rendering and stream callback.
 module Main (main) where
 
@@ -25,6 +25,9 @@ import qualified Alpaca.Streaming.Events as Stream
 import Paths_alpaca_market_data_demo (getDataFileName)
 import Rehearsal (rehearse)
 
+-- | With no arguments or @--offline@, replay packaged bars and one reconnect.
+-- @--rehearse@ selects synthetic scenarios. Only explicit live modes open a
+-- connection. Invalid arguments and failed operations exit unsuccessfully.
 main :: IO ()
 main = do
   hSetBuffering stdout LineBuffering
@@ -70,7 +73,8 @@ loadCredentials = do
     (Just k, Just s) -> either (die . Text.unpack) pure (mkCredentials (Text.pack k) (Text.pack s))
     _ -> die "Set both APCA_API_KEY_ID and APCA_API_SECRET_KEY for this mode."
 
--- A fixed, inclusive window keeps the example usable outside market hours.
+-- The offset counts minutes from 15:00 UTC. Keep both ends inclusive
+-- so the example can use the same historical window outside market hours.
 query :: [Text] -> Integer -> MarketQuery
 query symbols lastMinute = MarketQuery symbols (Just (at 0)) (Just (at lastMinute))
   (Just 2) (Just Asc) Nothing
@@ -91,6 +95,8 @@ offline = do
   where
     fixture name = getDataFileName ("fixtures/" ++ name) >>= BS.readFile
 
+-- Render typed failures before printing any rows. Preserve the final cursor's
+-- meaning without disclosing the token or requesting another page.
 printHistory :: Either HistoryError [BarsPage] -> IO ()
 printHistory (Left problem) = die ("History failed: " ++ show problem)
 printHistory (Right pages) = do

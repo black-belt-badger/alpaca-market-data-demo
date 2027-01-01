@@ -3,7 +3,7 @@
 Read the [v1 working agreement](.agents/workflow-v1.md) and the
 [reviewer brief](.agents/reviewer-brief.md). The [contributor guide](CONTRIBUTING.md)
 explains how to rebuild the Demo against its pinned libraries and check the
-installed caller.
+installed caller. Follow its [Haskell conventions](CONTRIBUTING.md#haskell-conventions).
 
 ## Human decisions and agent reviews
 

@@ -7,6 +7,8 @@ import System.Exit (ExitCode (..))
 import System.Process (proc, readCreateProcessWithExitCode, CreateProcess (env))
 import Test.Hspec
 
+-- | Exercise the packaged command as a caller. Check stdout, stderr and exit
+-- status separately, including rejection before authenticated transport.
 main :: IO ()
 main = hspec $ describe "alpaca-market-data-demo" $ do
   it "replays both history pages, a batch and a reconnect with a visible gap" $ do
