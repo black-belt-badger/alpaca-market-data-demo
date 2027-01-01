@@ -71,7 +71,14 @@ Run the installed executable from any directory.
 ```sh
 alpaca-market-data-demo --rehearse
 alpaca-market-data-demo --rehearse 'WebSocket /v1beta1/indicative'
+alpaca-market-data-demo --rehearse 'SSE reconnect'
 ```
+
+The last two commands select one scenario each. The first checks indicative
+options messages in callback order. The second resumes corporate actions
+from an in-memory checkpoint and checks that an overlap is skipped. To
+survive a process restart, an application must store its checkpoint with
+the effects of each successful callback.
 
 The rehearsal checks 49 REST routes, corporate-action SSE and nine
 production WebSocket paths across five families. The FAKEPACA test path

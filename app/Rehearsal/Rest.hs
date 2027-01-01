@@ -29,27 +29,36 @@ import Data.Time (UTCTime (..), fromGregorian)
 
 import Paths_alpaca_market_data_demo (getDataFileName)
 
+-- | Synthetic responses and exact request targets for one REST route.
 data Fixture = Fixture
-  { path :: Text
-  , targets :: [Text]
-  , replies :: [Value]
-  , minimal :: Text
-  , small :: Maybe Text
-  , empty :: Value
-  , malformed :: Value
+  { path :: Text -- ^ Route template from the Basic inventory.
+  , targets :: [Text] -- ^ Encoded targets in request order for the populated case.
+  , replies :: [Value] -- ^ One populated body per target, including continuations.
+  , minimal :: Text -- ^ Target with optional parameters omitted where possible.
+  , small :: Maybe Text -- ^ Target at the lower count bound when applicable.
+  , empty :: Value -- ^ Valid response for minimal and lower-bound requests.
+  , malformed :: Value -- ^ Body that must fail typed decoding.
   }
 
+-- | Read the fixture envelope. Defer body validation to the public decoder
+-- so intentionally malformed cases reach the same path as valid replies.
 instance FromJSON Fixture where
   parseJSON = withObject "REST fixture" $ \row -> Fixture
     <$> row .: "path" <*> row .: "targets" <*> row .: "replies"
     <*> row .: "minimal" <*> row .: "small" <*> row .: "empty" <*> row .: "malformed"
 
-data Variant = Filled | Minimal | Limited Int deriving (Eq)
+data Variant
+  = Filled -- ^ Populated filters and the expected page sequence.
+  | Minimal -- ^ Only the inputs required by this example.
+  | Limited Int -- ^ Explicit count, including out-of-range validation cases.
+  deriving (Eq)
 
 -- Each scenario pairs a public call with a projection of its typed result.
 -- Errors and request targets are checked without logging response bodies or tokens.
 type Scenario = (Text, Fixture -> Either String ())
 
+-- | Reconcile packaged paths and query keys before returning the REST cases.
+-- Missing files, invalid JSON or a different inventory fail the catalog load.
 restScenarios :: IO [(String, IO ())]
 restScenarios = do
   file <- getDataFileName "fixtures/rest.json"
