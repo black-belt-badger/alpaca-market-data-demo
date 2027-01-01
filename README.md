@@ -38,6 +38,8 @@ packaged fixtures through Cabal, independent of the working directory.
    acknowledgement. AAPL resumes at 15:04 UTC. The missing minute is visible
    because restoring a subscription does not repair historical data.
 
+The [15:03 replay on Side Gig](https://side-gig.tech/alpaca-market-data-for-haskell/#what-can-you-build) follows the AAPL bars before and after reconnect and shows why the 15:03 close is still unknown.
+
 The [application](#packaged-consumer-examples) uses the public libraries throughout.
 `alpaca-market-data-api` describes requests, interprets response bytes and tracks
 subscription state. `alpaca-market-data-client` handles paging, transport, timeouts and
