@@ -45,6 +45,9 @@ extra-source-files:
     ci/AlterRestFixtures.hs
     .github/workflows/ci.yml
     ci/prepare-runtime-tools.sh
+    ci/StageSourceArchive.hs
+    stack-source-archive.yaml
+    stack-source-archive.yaml.lock
 extra-doc-files:
     README.md
     AGENTS.md
