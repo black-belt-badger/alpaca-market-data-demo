@@ -40,9 +40,9 @@ The verifier requires a new output directory and a temporary directory
 (`TMPDIR`, defaulting to `/tmp`) outside the checkout.
 
 With the Demo checkout on the commit under review and its two sibling Git
-repositories available locally, prepare the Client's pinned supervisor
-dependency before entering the disconnected check. Use the same Stack cache
-and GHC for both commands.
+repositories available locally, prepare the source archive checker and the
+Client's pinned supervisor dependency before entering the disconnected check.
+Use the same Stack cache and GHC when preparing and replaying.
 
 ```bash
 set -euo pipefail
@@ -50,18 +50,22 @@ export CABAL_OFFLINE=1 VERIFY_HPACK=1 VERIFY_STACK=1
 # Set STACK_ROOT to the prepared cache and put the matching GHC on PATH.
 # Optionally set LIBRARY_REPOS to the directory containing the sibling repositories.
 work=$(mktemp -d "$HOME/market-data-review.XXXXXXXX")
+stack --stack-yaml stack-source-archive.yaml --system-ghc --no-install-ghc \
+  --lock-file=error-on-write build --no-copy-bins source-archive
 bash ci/prepare-runtime-tools.sh
 bash ci/loopback-only.sh bash ci/verify.sh "$work/receipt" 2>&1 | tee "$work/verify.log"
 (cd "$work/receipt" && sha256sum -c SHA256SUMS)
 ```
 
 The verifier exports each pinned library from its Git object and the Demo
-from its checked-out commit. It packages and tests all three outside the
-checkout, installs the Demo with Cabal, compares packaged fixtures and
+from its checked-out commit. It checks all three Cabal archives against
+Cabal's source lists and the corresponding exported files. Cabal and Stack
+build from separate copies of the verified sources outside the checkout.
+The verifier installs the Demo with Cabal, compares packaged fixtures and
 checks the installed commands from an empty directory. It verifies a bad
 second history page and changed typed REST observations, including the
 remaining scenario results after the affected scenarios fail. With `VERIFY_STACK=1`,
-it tests fresh extractions of the same archives with the locked Stack plan,
+it tests the verified sources with the locked Stack plan,
 compares the installed output and reconciles the separate public runtime
 consumers against the route and transport inventory. The wrapper verifies
 that only loopback is configured before the checks run. A missing cache

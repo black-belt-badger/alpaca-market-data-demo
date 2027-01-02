@@ -79,14 +79,30 @@ done
 
 cd "$work/source/alpaca-market-data-demo"
 cabal sdist all --output-directory="$work"
-source_fixtures=$PWD/fixtures
+source_demo=$PWD
+source_fixtures="$source_demo/fixtures"
 cd "$work"
+stack --stack-yaml "$source_demo/stack-source-archive.yaml" --system-ghc --no-install-ghc \
+  --lock-file=error-on-write exec -- ghc -v0 -Wall -Werror -threaded -package source-archive \
+  -outputdir "$work/archive-tool-build" -o "$work/stage-source-archive" "$source_demo/ci/StageSourceArchive.hs"
+if [[ ${VERIFY_STACK:-0} == 1 ]]; then
+  mkdir "$work/stack-archives"
+fi
 for package in "${packages[@]}"; do
   archives=("$package"-[0-9]*.tar.gz)
   test "${#archives[@]}" -eq 1
-  sha256sum "${archives[0]}" | tee -a SHA256SUMS
-  mkdir "$package"
-  tar -xzf "${archives[0]}" --strip-components=1 -C "$package"
+  archive=${archives[0]}
+  top=${archive%.tar.gz}
+  source="$work/source/$package"
+  stage="$work/staged-$package"
+  sha256sum "$archive" | tee -a SHA256SUMS
+  (cd "$source" && cabal sdist --ignore-project --list-only --null-sep -o -) |
+    timeout 30 "$work/stage-source-archive" "$source" "$top" "$work/$archive" "$stage"
+  mv -- "$stage/$top" "$work/$package"
+  rmdir -- "$stage"
+  if [[ ${VERIFY_STACK:-0} == 1 ]]; then
+    cp -a -- "$work/$package" "$work/stack-archives/$package"
+  fi
 done
 diff -r "$source_fixtures" alpaca-market-data-demo/fixtures
 (

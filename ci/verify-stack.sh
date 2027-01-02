@@ -5,11 +5,6 @@ test "$(ip -o link show | cut -d" " -f2)" = lo:
 test -z "$(ip -4 route show default)"
 test -z "$(ip -6 route show default)"
 work=$(cd "$1" && pwd -P)
-mkdir "$work/stack-archives"
-for package in alpaca-market-data-api alpaca-market-data-client alpaca-market-data-demo; do
-  mkdir "$work/stack-archives/$package"
-  tar -xzf "$work/$package"-[0-9]*.tar.gz --strip-components=1 -C "$work/stack-archives/$package"
-done
 cd "$work/stack-archives/alpaca-market-data-demo"
 stack_flags=(--system-ghc --no-install-ghc --lock-file error-on-write)
 stack "${stack_flags[@]}" test --ghc-options=-Werror
