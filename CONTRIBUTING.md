@@ -35,7 +35,7 @@ The full rehearsal needs Git repositories with the revisions listed in
 3.11.1 with the dependencies in `stack.yaml.lock`. Use a Stack root
 prepared for the same GHC executable. Python 3, OpenSSL, a C compiler,
 `ip` and Linux user/network namespaces are required for the local peer checks.
-The corporate-actions and WebSocket supervisor also requires Linux pidfds.
+The peer supervisor also requires Linux pidfds.
 The verifier requires a new output directory and a temporary directory
 (`TMPDIR`, defaulting to `/tmp`) outside the checkout.
 
